@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentPrice — Pricing Talent with Precision</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy-mid: #111827;
+    --navy-light: #1a2340;
+    --blue: #3b82f6;
+    --blue-bright: #60a5fa;
+    --blue-grad-start: #a8c8ff;
+    --green: #22c55e;
+    --green-bright: #4ade80;
+    --white: #f0f4ff;
+    --muted: #8b9bb4;
+    --border: rgba(59,130,246,0.18);
+    --card-bg: rgba(17,24,39,0.85);
+    --glass: rgba(255,255,255,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(59,130,246,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(34,197,94,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(10,15,30,0.95) 0%, transparent 100%);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-wrap { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+
+  .logo-svg { width: 44px; height: 44px; }
+
+  .brand-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand-text span { color: var(--blue-bright); }
+
+  .nav-links {
+    display: flex; gap: 8px; align-items: center;
+  }
+
+  .nav-link {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-link:hover { color: var(--white); background: var(--glass); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue) 0%, #2563eb 100%);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(59,130,246,0.45); }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1;
+    padding: 160px 48px 80px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--green-bright);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent { color: var(--blue-bright); }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 460px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue) 0%, #2563eb 100%);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 24px rgba(59,130,246,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.5); }
+
+  .btn-secondary {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(59,130,246,0.4); }
+
+  /* STATS CARDS */
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-3px); }
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: var(--blue-bright); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 12px;
+  }
+
+  /* MAIN TOOL SECTION */
+  .tool-section {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .tool-header { text-align: center; margin-bottom: 48px; }
+  .tool-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+  .tool-header p { color: var(--muted); font-size: 1rem; max-width: 520px; margin: 0 auto; }
+
+  .tool-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+
+  /* FILTERS */
+  .filters-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
+  }
+  .filters-grid-opt {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px;
+  }
+
+  .filter-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .filter-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .filter-label .opt-badge {
+    font-size: 0.7rem;
+    color: var(--green-bright);
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: 6px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  select {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b9bb4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  select option { background: var(--navy-mid); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 28px 0;
+  }
+
+  /* RESULTS */
+  .results-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+  }
+  .results-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .export-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--green-bright);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .export-btn:hover { background: rgba(34,197,94,0.2); transform: translateY(-1px); }
+
+  .results-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .result-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .result-card:hover { border-color: rgba(59,130,246,0.35); background: rgba(59,130,246,0.06); }
+  .result-card:hover::after { transform: scaleX(1); }
+
+  .result-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .result-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .result-card.highlight .result-value { color: var(--blue-bright); }
+  .result-sub { font-size: 0.78rem; color: var(--muted); }
+
+  /* REGISTER MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    width: 100%; max-width: 480px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 1.4rem; line-height: 1; padding: 8px;
+    border-radius: 8px; transition: all 0.2s;
+  }
+  .modal-close:hover { color: var(--white); background: var(--glass); }
+
+  .modal h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+
+  .tab-toggle {
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+    gap: 4px;
+  }
+  .tab-toggle button {
+    flex: 1;
+    background: none; border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-toggle button.active {
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  }
+
+  .form-field {
+    margin-bottom: 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .form-field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .form-field input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 12px 16px;
+    transition: all 0.2s;
+  }
+  .form-field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .form-field input::placeholder { color: rgba(139,155,180,0.5); }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue), #2563eb);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.45); }
+
+  /* ABOUT */
+  .about-section {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+  .about-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .about-text p { color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+
+  .about-bullets { display: flex; flex-direction: column; gap: 14px; }
+
+  .bullet-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.25s;
+  }
+  .bullet-item:hover { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.3); }
+
+  .bullet-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(37,99,235,0.1));
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  .bullet-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bullet-content p { font-size: 0.83rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* FAQ */
+  .faq-section {
+    position: relative; z-index: 1;
+    max-width: 800px; margin: 0 auto 100px;
+    padding: 0 48px;
+  }
+  .faq-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: var(--glass);
+    transition: border-color 0.2s;
+  }
+  .faq-item.open { border-color: rgba(59,130,246,0.35); }
+
+  .faq-q {
+    padding: 20px 22px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .faq-item.open .faq-q { color: var(--blue-bright); }
+
+  .faq-chevron { transition: transform 0.3s; font-size: 0.8rem; color: var(--muted); }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+    color: var(--muted); font-size: 0.9rem; line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a-inner { padding: 0 22px 20px; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed; bottom: 28px; right: 28px; z-index: 300;
+    background: var(--navy-mid);
+    border: 1px solid rgba(34,197,94,0.4);
+    border-radius: 14px;
+    padding: 16px 22px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .notif.show { transform: translateY(0); opacity: 1; }
+  .notif-dot { width: 10px; height: 10px; background: var(--green); border-radius: 50%; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .tool-section, .about-section, .faq-section { padding: 0 24px; }
+    .about-grid, .filters-grid, .filters-grid-opt, .results-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.4rem; }
+    .modal { padding: 32px 24px; margin: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap" onclick="scrollTo({top:0,behavior:'smooth'})">
+    <!-- Inline SVG logo recreation -->
+    <svg class="logo-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lgT" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a8c8ff"/>
+          <stop offset="100%" stop-color="#3b82f6"/>
+        </linearGradient>
+      </defs>
+      <!-- T bar -->
+      <rect x="6" y="6" width="24" height="5" rx="2" fill="url(#lgT)"/>
+      <!-- T stem -->
+      <rect x="13" y="10" width="5" height="28" rx="2" fill="url(#lgT)"/>
+      <!-- P curve -->
+      <path d="M20 12 Q34 12 34 20 Q34 28 20 28" stroke="url(#lgT)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Green dot -->
+      <circle cx="20" cy="20" r="3" fill="#22c55e"/>
+    </svg>
+    <div class="brand-text">Talent<span>Price</span></div>
+  </div>
+
+  <div class="nav-links">
+    <a class="nav-link" onclick="scrollToSection('tool')">Explorar</a>
+    <a class="nav-link" onclick="scrollToSection('about')">Nosotros</a>
+    <a class="nav-link" onclick="scrollToSection('faq')">Preguntas</a>
+    <button class="nav-cta" onclick="openModal('register')">Registrarse</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Portal de Remuneraciones</div>
+    <h1>Decisiones salariales <span class="accent">basadas en datos</span></h1>
+    <p>Accede a benchmarks de remuneración actualizados para cualquier industria, cargo y tamaño de empresa en Chile y Latinoamérica.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSection('tool')">Explorar datos →</button>
+      <button class="btn-secondary" onclick="openModal('visit')">Visita guiada</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">48<span>+</span></div>
+      <div class="stat-label">Industrias cubiertas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1.2<span>K</span></div>
+      <div class="stat-label">Cargos disponibles</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Precisión de datos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">15<span>K+</span></div>
+      <div class="stat-label">Registros activos</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOL SECTION -->
+<section class="tool-section" id="tool">
+  <div class="tool-header">
+    <div class="section-label">Buscador de Remuneraciones</div>
+    <h2>Encuentra el salario justo</h2>
+    <p>Selecciona industria y cargo para obtener datos comparativos de mercado en tiempo real.</p>
+  </div>
+
+  <div class="tool-card">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label class="filter-label">🏭 Industria</label>
+        <select id="sel-industria" onchange="updateResults()">
+          <option value="">— Selecciona una industria —</option>
+          <option>Tecnología y Software</option>
+          <option>Retail y Comercio</option>
+          <option>Banca y Finanzas</option>
+          <option>Salud y Farmacéutica</option>
+          <option>Minería</option>
+          <option>Construcción e Inmobiliario</option>
+          <option>Manufactura e Industrial</option>
+          <option>Educación</option>
+          <option>Telecomunicaciones</option>
+          <option>Agroindustria</option>
+          <option>Logística y Transporte</option>
+          <option>Energía y Utilities</option>
+          <option>Hotelería y Turismo</option>
+          <option>Medios y Entretenimiento</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">👤 Cargo</label>
+        <select id="sel-cargo" onchange="updateResults()">
+          <option value="">— Selecciona un cargo —</option>
+          <option>Gerente General</option>
+          <option>Gerente de Finanzas (CFO)</option>
+          <option>Gerente Comercial</option>
+          <option>Gerente de TI / CTO</option>
+          <option>Gerente de RRHH</option>
+          <option>Gerente de Operaciones</option>
+          <option>Jefe de Proyecto</option>
+          <option>Analista de Datos / Data Analyst</option>
+          <option>Desarrollador / Developer</option>
+          <option>Diseñador UX/UI</option>
+          <option>Ejecutivo Comercial</option>
+          <option>Contador</option>
+          <option>Ingeniero de Procesos</option>
+          <option>Especialista en Marketing</option>
+          <option>Analista de RRHH</option>
+          <option>Coordinador de Logística</option>
+          <option>Técnico Especializado</option>
+          <option>Asistente Administrativo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters-grid-opt">
+      <div class="filter-group">
+        <label class="filter-label">🏢 Tamaño empresa <span class="opt-badge">Opcional</span></label>
+        <select id="sel-tamano" onchange="updateResults()">
+          <option value="">— Todos los tamaños —</option>
+          <option>Startup (1–20 empleados)</option>
+          <option>Pequeña (21–100 empleados)</option>
+          <option>Mediana (101–500 empleados)</option>
+          <option>Grande (501–2000 empleados)</option>
+          <option>Corporativo (+2000 empleados)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">💰 Ventas anuales <span class="opt-badge">Opcional</span></label>
+        <select id="sel-ventas" onchange="updateResults()">
+          <option value="">— Todos los rangos —</option>
+          <option>Menos de UF 25.000</option>
+          <option>UF 25.000 – 100.000</option>
+          <option>UF 100.000 – 500.000</option>
+          <option>UF 500.000 – 2.000.000</option>
+          <option>Más de UF 2.000.000</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div id="results-area">
+      <div style="text-align:center; padding: 40px 0; color: var(--muted);">
+        <div style="font-size: 2rem; margin-bottom: 12px;">🔍</div>
+        <p style="font-size:0.95rem;">Selecciona Industria y Cargo para visualizar los rangos salariales de mercado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">Quiénes somos</div>
+      <h2>¿Qué es <span style="color:var(--blue-bright)">TalentPrice</span>?</h2>
+      <p>TalentPrice es el primer portal especializado de benchmarking salarial para el mercado latinoamericano. Nació de la necesidad de contar con datos confiables, actualizados y comparables para tomar decisiones de compensación con precisión.</p>
+      <p>Nuestra plataforma agrega información de miles de empresas y colaboradores anónimos, entregando estadísticas robustas que te permiten competir por el mejor talento —y retenerlo.</p>
+    </div>
+    <div class="about-bullets">
+      <div class="bullet-item">
+        <div class="bullet-icon">🎯</div>
+        <div class="bullet-content">
+          <h4>Datos de Mercado en Tiempo Real</h4>
+          <p>Actualizaciones trimestrales con datos de más de 15.000 registros validados de empresas en Chile y LATAM.</p>
+        </div>
+      </div>
+      <div class="bullet-item">
+        <div class="bullet-icon">🔒</div>
+        <div class="bullet-content">
+          <h4>Privacidad y Anonimato Garantizados</h4>
+          <p>Toda la información es anonimizada y agregada. Nunca se revelan datos individuales de colaboradores o empresas.</p>
+        </div>
+      </div>
+      <div class="bullet-item">
+        <div class="bullet-icon">📊</div>
+        <div class="bullet-content">
+          <h4>Análisis Estadístico Profesional</h4>
+          <p>Percentiles P25, P50 (mediana) y P75, con dispersión de mercado para cada combinación de industria y cargo.</p>
+        </div>
+      </div>
+      <div class="bullet-item">
+        <div class="bullet-icon">⚡</div>
+        <div class="bullet-content">
+          <h4>Inteligencia Artificial Integrada</h4>
+          <p>Modelos predictivos que ajustan los rangos según variables de contexto: tamaño, ventas, región y tendencias de mercado.</p>
+        </div>
+      </div>
+      <div class="bullet-item">
+        <div class="bullet-icon">📤</div>
+        <div class="bullet-content">
+          <h4>Exportación y Reportes</h4>
+          <p>Descarga los datos en Excel o PDF para compartir con tu equipo directivo o usar en procesos de evaluación interna.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-label" style="text-align:center">Preguntas frecuentes</div>
+  <h2>¿Tienes dudas?</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Cómo se recopilan los datos salariales? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Los datos provienen de encuestas directas a empresas y colaboradores, complementadas con fuentes secundarias como estudios de mercado y reportes públicos. Todo pasa por un proceso de validación estadística antes de publicarse en la plataforma.</div></div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Cada cuánto se actualizan los datos? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">La base de datos se actualiza trimestralmente, con revisiones especiales en enero de cada año para reflejar los ajustes de IPC, actualizaciones del sueldo mínimo y movimientos de mercado significativos.</div></div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Es gratis usar TalentPrice? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Ofrecemos un plan freemium con acceso a datos básicos de P50 para cargos seleccionados. Para acceso completo a percentiles, exportación ilimitada y segmentación por tamaño y ventas, disponemos de planes de membresía individual y corporativo.</div></div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Los datos son válidos para toda Latinoamérica? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Actualmente TalentPrice tiene cobertura completa en Chile. Estamos en proceso de expansión a Colombia, Perú y México para 2026, con datos que permiten comparaciones regionales ajustadas por poder adquisitivo.</div></div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Puedo exportar los resultados a Excel o PDF? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Sí. Los usuarios registrados pueden exportar reportes en formato Excel (.xlsx) y PDF con los datos seleccionados, incluyendo gráficos de distribución salarial y comparativas de mercado. Esta función está disponible en el plan básico y superior.</div></div>
+  </div>
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">¿Cómo garantizan la privacidad de los datos? <span class="faq-chevron">▾</span></div>
+    <div class="faq-a"><div class="faq-a-inner">Todo dato individual es anonimizado antes de ingresar a nuestra base. Solo publicamos datos agregados con un mínimo de 10 registros por celda, garantizando que ningún colaborador o empresa sea identificable en los resultados.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-wrap" style="gap:10px">
+    <svg width="28" height="28" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="lgF" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a8c8ff"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient></defs>
+      <rect x="6" y="6" width="24" height="5" rx="2" fill="url(#lgF)"/>
+      <rect x="13" y="10" width="5" height="28" rx="2" fill="url(#lgF)"/>
+      <path d="M20 12 Q34 12 34 20 Q34 28 20 28" stroke="url(#lgF)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="3" fill="#22c55e"/>
+    </svg>
+    <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;">Talent<span style="color:var(--blue-bright)">Price</span></span>
+  </div>
+  <span>© 2026 TalentPrice · Pricing Talent with Precision</span>
+  <span style="color:rgba(139,155,180,0.5)">Chile · LATAM</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-title">Crear cuenta</h3>
+    <p id="modal-desc">Accede a datos completos de remuneración, exportaciones y mucho más.</p>
+
+    <div class="tab-toggle">
+      <button id="tab-register" class="active" onclick="switchTab('register')">Registrarse</button>
+      <button id="tab-login" onclick="switchTab('login')">Iniciar sesión</button>
+    </div>
+
+    <div id="form-register">
+      <div class="form-field">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-field">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tu@empresa.com">
+      </div>
+      <div class="form-field">
+        <label>Empresa</label>
+        <input type="text" placeholder="Nombre de tu empresa">
+      </div>
+      <div class="form-field">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Crear cuenta gratuita →</button>
+    </div>
+
+    <div id="form-login" style="display:none">
+      <div class="form-field">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tu@empresa.com">
+      </div>
+      <div class="form-field">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Ingresar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <div class="notif-dot"></div>
+  <span id="notif-text">Acción completada</span>
+</div>
+
+<script>
+  // Salary data simulation
+  const salaryData = {
+    base: {
+      'Gerente General': [6500000, 9000000, 13000000],
+      'Gerente de Finanzas (CFO)': [5500000, 7800000, 11000000],
+      'Gerente Comercial': [4800000, 6800000, 9500000],
+      'Gerente de TI / CTO': [5000000, 7200000, 10500000],
+      'Gerente de RRHH': [4200000, 5800000, 8000000],
+      'Gerente de Operaciones': [4500000, 6200000, 8800000],
+      'Jefe de Proyecto': [2800000, 3800000, 5200000],
+      'Analista de Datos / Data Analyst': [1800000, 2600000, 3600000],
+      'Desarrollador / Developer': [1900000, 2800000, 4200000],
+      'Diseñador UX/UI': [1600000, 2400000, 3400000],
+      'Ejecutivo Comercial': [1200000, 1900000, 2800000],
+      'Contador': [1500000, 2100000, 3000000],
+      'Ingeniero de Procesos': [2000000, 2900000, 4100000],
+      'Especialista en Marketing': [1600000, 2300000, 3200000],
+      'Analista de RRHH': [1200000, 1700000, 2400000],
+      'Coordinador de Logística': [1100000, 1600000, 2200000],
+      'Técnico Especializado': [900000, 1300000, 1900000],
+      'Asistente Administrativo': [600000, 850000, 1150000],
+    }
+  };
+
+  const industryMultipliers = {
+    'Tecnología y Software': 1.25,
+    'Banca y Finanzas': 1.2,
+    'Minería': 1.3,
+    'Salud y Farmacéutica': 1.1,
+    'Manufactura e Industrial': 1.0,
+    'Retail y Comercio': 0.9,
+    'Construcción e Inmobiliario': 1.05,
+    'Educación': 0.85,
+    'Telecomunicaciones': 1.15,
+    'Agroindustria': 0.92,
+    'Logística y Transporte': 0.95,
+    'Energía y Utilities': 1.18,
+    'Hotelería y Turismo': 0.88,
+    'Medios y Entretenimiento': 0.93
+  };
+
+  const sizeMultipliers = {
+    'Startup (1–20 empleados)': 0.88,
+    'Pequeña (21–100 empleados)': 0.95,
+    'Mediana (101–500 empleados)': 1.0,
+    'Grande (501–2000 empleados)': 1.1,
+    'Corporativo (+2000 empleados)': 1.2
+  };
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('es-CL');
+  }
+
+  function updateResults() {
+    const industria = document.getElementById('sel-industria').value;
+    const cargo = document.getElementById('sel-cargo').value;
+    const tamano = document.getElementById('sel-tamano').value;
+
+    if (!industria || !cargo) {
+      document.getElementById('results-area').innerHTML = `
+        <div style="text-align:center; padding: 40px 0; color: var(--muted);">
+          <div style="font-size: 2rem; margin-bottom: 12px;">🔍</div>
+          <p style="font-size:0.95rem;">Selecciona Industria y Cargo para visualizar los rangos salariales de mercado.</p>
+        </div>`;
+      return;
+    }
+
+    const base = salaryData.base[cargo] || [1000000, 1500000, 2200000];
+    const iMult = industryMultipliers[industria] || 1.0;
+    const sMult = sizeMultipliers[tamano] || 1.0;
+
+    const p25 = base[0] * iMult * sMult;
+    const p50 = base[1] * iMult * sMult;
+    const p75 = base[2] * iMult * sMult;
+    const variation = Math.round((p75 - p25) / p50 * 100);
+    const uf_p50 = (p50 / 38500).toFixed(1);
+
+    document.getElementById('results-area').innerHTML = `
+      <div class="results-header">
+        <div class="results-title">📊 Benchmark salarial · ${cargo}</div>
+        <button class="export-btn" onclick="exportData('${cargo}', '${industria}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar datos
+        </button>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-label">Percentil 25</div>
+          <div class="result-value">${fmt(p25)}</div>
+          <div class="result-sub">Rango inferior de mercado</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="result-label">Mediana de Mercado (P50)</div>
+          <div class="result-value">${fmt(p50)}</div>
+          <div class="result-sub">${uf_p50} UF mensuales</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">Percentil 75</div>
+          <div class="result-value">${fmt(p75)}</div>
+          <div class="result-sub">Rango superior de mercado</div>
+        </div>
+      </div>
+      <div style="margin-top:16px; padding:14px 18px; background:rgba(59,130,246,0.06); border-radius:12px; border:1px solid rgba(59,130,246,0.18); font-size:0.82rem; color:var(--muted); display:flex; gap:24px; flex-wrap:wrap;">
+        <span>📈 <strong style="color:var(--white)">Dispersión:</strong> ${variation}% entre P25 y P75</span>
+        <span>🏭 <strong style="color:var(--white)">Industria:</strong> ${industria}</span>
+        ${tamano ? `<span>🏢 <strong style="color:var(--white)">Tamaño:</strong> ${tamano}</span>` : ''}
+        <span>🔄 <strong style="color:var(--white)">Actualizado:</strong> Q1 2026</span>
+      </div>`;
+  }
+
+  function exportData(cargo, industria) {
+    showNotif('📥 Exportando datos de ' + cargo + '…');
+    setTimeout(() => showNotif('✅ Archivo descargado correctamente'), 1800);
+  }
+
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function openModal(type) {
+    const overlay = document.getElementById('modal-overlay');
+    overlay.classList.add('active');
+    if (type === 'visit') {
+      document.getElementById('modal-title').textContent = 'Visita guiada';
+      document.getElementById('modal-desc').textContent = 'Déjanos tu correo y te agendamos una demo personalizada de TalentPrice.';
+    } else {
+      document.getElementById('modal-title').textContent = 'Crear cuenta gratuita';
+      document.getElementById('modal-desc').textContent = 'Accede a datos completos de remuneración, exportaciones y mucho más.';
+    }
+    switchTab('register');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('active');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  function switchTab(tab) {
+    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('form-register').style.display = tab === 'register' ? 'block' : 'none';
+    document.getElementById('form-login').style.display = tab === 'login' ? 'block' : 'none';
+  }
+
+  function handleSubmit() {
+    closeModal();
+    showNotif('🎉 ¡Bienvenido a TalentPrice!');
+  }
+
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    document.getElementById('notif-text').textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
